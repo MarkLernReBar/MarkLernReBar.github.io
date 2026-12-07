@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero-LLM claim grounding and zero-secret MCP execution: stopping agent leaks structurally | Mark Lerner</title>
+  <meta name="description" content="How outbound-claim-guard blocks prompt leaks and ungrounded numbers deterministically, and how mcp-grant-proxy keeps raw API keys out of untrusted agent processes.">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="ambient-light" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-island" aria-label="Primary navigation">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a class="nav-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">ML</span>
+          <span>Mark Lerner</span>
+        </a>
+        <span class="nav-status"><span class="status-dot" aria-hidden="true"></span>Teardown 02</span>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html#flagships">Top 6 Flagships</a>
+        <a class="nav-link" href="../index.html#architecture">All 50 Systems</a>
+        <a class="nav-link" href="../index.html#writing" aria-current="page">Technical Teardowns</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="nav-ext" href="https://github.com/MarkLernReBar/outbound-claim-guard" target="_blank" rel="noopener noreferrer">claim-guard</a>
+        <a class="nav-ext" href="https://github.com/MarkLernReBar/mcp-grant-proxy" target="_blank" rel="noopener noreferrer">grant-proxy</a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-nav" data-mobile-drawer hidden>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#flagships">Top 6 Flagships</a>
+      <a href="../index.html#architecture">All 50 Systems</a>
+      <a href="../index.html#writing">All Teardowns</a>
+      <a href="https://github.com/MarkLernReBar/outbound-claim-guard" target="_blank" rel="noopener noreferrer">outbound-claim-guard</a>
+      <a href="https://github.com/MarkLernReBar/mcp-grant-proxy" target="_blank" rel="noopener noreferrer">mcp-grant-proxy</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="article-wrap">
+    <a class="article-back" href="../index.html#writing">&larr; Back to portfolio</a>
+
+    <article>
+      <header class="article-header">
+        <span class="pill pill-rose">Layer 2 / Security and Verified Actions</span>
+        <h1 class="article-title">Zero-LLM claim grounding and zero-secret MCP execution: stopping agent leaks structurally</h1>
+        <p class="article-dek">Prompt instructions cannot secure an outbound boundary or a credential boundary. Two pure-stdlib Python libraries solve both failures mechanically: span-based numeric grounding for customer messages and single-use HMAC stdio proxies for tool calls.</p>
+        <div class="article-meta">
+          <span>Repos dissected:</span>
+          <a href="https://github.com/MarkLernReBar/outbound-claim-guard" target="_blank" rel="noopener noreferrer">outbound-claim-guard (109 tests)</a>
+          <span>|</span>
+          <a href="https://github.com/MarkLernReBar/mcp-grant-proxy" target="_blank" rel="noopener noreferrer">mcp-grant-proxy (133 tests)</a>
+          <span>|</span>
+          <a href="https://github.com/MarkLernReBar/tool-refusal-boundary" target="_blank" rel="noopener noreferrer">tool-refusal-boundary (65 tests)</a>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <p>When an AI agent touches customer email or production APIs, two leak classes carry immediate blast radius. Outbound leaks ship internal prompt headings, XML reasoning tags, unresolved merge tags, and fabricated numbers straight to prospects. Inbound or tool-layer leaks expose static API keys placed in MCP configuration files or agent environment variables whenever prompt injection, crash dumps, or validation errors echo state back into the transcript.</p>
+
+        <p>Teams routinely try to solve both leaks with more prose: a system prompt warning the generator not to invent statistics, plus a second LLM judge reviewing drafts before dispatch. Both fail open under phrasing drift, cost tokens on every draft, and still leave raw API keys sitting in the agent's memory space.</p>
+
+        <h2>Boundary 1: zero-LLM outbound leak and numeric grounding</h2>
+
+        <p><a href="https://github.com/MarkLernReBar/outbound-claim-guard" target="_blank" rel="noopener noreferrer">outbound-claim-guard</a> (109 tests, Python 3.11+ standard library only) sits right before the send gate. It runs zero model calls and closes four real production failure modes that naive regex filters miss.</p>
+
+        <h3>1. Fail-closed prompt and template artifacts</h3>
+        <p><code>LEAK_RULES</code> and <code>UNRESOLVED_MERGE_TAG_RE</code> scan subject and body for internal Markdown headings (<code>## Insights</code>), XML reasoning tags (<code>&lt;internal_reasoning&gt;</code>), serialized JSON keys (<code>"proposed_body":</code>), echoed evidence URLs, and unresolved placeholders (<code>{{first_name}}</code>). Every match returns exact character and UTF-8 byte spans, and a human review acknowledgement can never override a <code>blocked</code> verdict.</p>
+
+        <h3>2. Why date heuristics launder fabricated metrics</h3>
+        <p>Naive grounding checks try to ignore dates by excluding bare years or numbers near month names. That heuristic backfires immediately on real drafts. Phrases like <code>"marketing 20 doors"</code> (where <code>mar</code> matches March), <code>"may 15"</code>, or <code>"In August, 2000 units turned over"</code> pass right through as harmless dates while shipping invented counts.</p>
+
+        <p><code>numbers.py</code> fixes this with <code>NON_CLAIM_NUMBER_CONTEXTS</code>. It binds exact month tokens, case-sensitive <code>May</code>, valid calendar days 1 through 31, and a closed-class trailing word lookahead (<code>_NO_COUNTED_NOUN_AFTER</code>). When any open-class counted noun follows the numeral, the token fails closed as a numeric claim:</p>
+
+        <pre><code>from outbound_claim_guard import extract_claim_numbers, find_ungrounded_claims
+
+text = "In August, 2000 units turned over while marketing 20 doors at 42% margin."
+assert extract_claim_numbers(text) == {"2000", "20", "42%"}
+
+ungrounded = find_ungrounded_claims(text, ["42% annual margin"])
+assert [(span.raw, span.start, span.end) for span in ungrounded] == [
+    ("2000", 11, 15),
+    ("20", 50, 52),
+]</code></pre>
+
+        <h3>3. Span-scoped exclusions and unit preservation</h3>
+        <p>Dropping boilerplate numbers globally lets a <code>"15 min call"</code> CTA excuse <code>"15 sites"</code> in paragraph one. Comparing bare digits lets <code>$72</code> ground <code>72%</code> or <code>$1.5 thousand</code> ground <code>$1.5 billion</code>. <code>extract_claim_spans</code> excludes durations, clock times, and structured <code>Option N:</code> indices strictly inside their character offsets, preserves currency and percent units, and canonicalizes scale suffixes (<code>K</code>, <code>M</code>, <code>B</code>, thousand, million, billion) with <code>Decimal</code>.</p>
+
+        <h3>4. Post-approval drift invalidation</h3>
+        <p>A boolean <code>approved=True</code> column lets silent copy edits or validator upgrades send under an old sign-off. <code>ReceiptLedger</code> stores append-only SQLite rows protected by <code>BEFORE UPDATE</code> and <code>BEFORE DELETE</code> triggers, keyed on <code>SHA-256(canonical_content_sha256, validator_version, canonicalization_version, evidence_sha256, review_acknowledged)</code>. Editing a single digit flips projection state immediately to <code>stale</code> with <code>can_send=False</code> and <code>needs_pause=True</code>.</p>
+
+        <h2>Boundary 2: zero-secret stdio MCP execution</h2>
+
+        <p>Stopping outbound leaks still leaves credentials exposed if the agent process holds tenant API tokens. <a href="https://github.com/MarkLernReBar/mcp-grant-proxy" target="_blank" rel="noopener noreferrer">mcp-grant-proxy</a> (133 tests, zero runtime dependencies) moves every secret out of the agent process into a dedicated stdio proxy.</p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th scope="col">Threat</th>
+                <th scope="col">Mechanical control in mcp-grant-proxy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Prompt injection steals env vars</td>
+                <td>Tenant secrets live in owner-only <code>0600</code> files outside the agent process. Startup refuses group- or world-readable modes. The agent sees neither the secret nor the minted grant.</td>
+              </tr>
+              <tr>
+                <td>Captured token replay or tool escalation</td>
+                <td>Mints one single-use HMAC-SHA256 grant per upstream call bound to <code>(tenant, tool, run_id, contract_digest)</code> with a 120s default TTL and a 300s ceiling enforced by <code>GrantVerifier</code>.</td>
+              </tr>
+              <tr>
+                <td>Unauthenticated nonce-burn DoS</td>
+                <td><code>GrantVerifier.verify</code> checks structure, canonical base64 round-trip, tenant secret, bearer, HMAC signature, window, tool binding, and contract digest before calling <code>NonceStore.consume</code> last and atomically.</td>
+              </tr>
+              <tr>
+                <td>Cross-tenant tool confusion</td>
+                <td>Single-tenant mode removes the tenant argument completely. Multi-tenant mode requires an explicit <code>tenant__tool</code> prefix and refuses bare names (<code>proxy_tenant_not_named</code>) before touching the network.</td>
+              </tr>
+              <tr>
+                <td>Parallel burst spend overshoot</td>
+                <td><code>SQLiteBudgetLedger</code> reserves worst-case <code>(usd_micros, provider_calls, quantity)</code> under <code>BEGIN IMMEDIATE</code> before network I/O, then reconciles unused deltas on settlement.</td>
+              </tr>
+              <tr>
+                <td>Debug log credential leakage</td>
+                <td><code>RunCapsule</code> redacts credential patterns (<code>Bearer</code>, <code>sk-</code>, <code>AKIA</code>, <code>xoxb-</code>) into <code>0600</code> files inside <code>0700</code> directories.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Paired with <a href="https://github.com/MarkLernReBar/tool-refusal-boundary" target="_blank" rel="noopener noreferrer">tool-refusal-boundary</a> (65 tests), which replaces raw Pydantic input echoing with zero-echo structural refusals, pasted secrets never bounce back into model traces even when a user or tool sends malformed input.</p>
+
+        <div class="callout">
+          <p><strong>Design rule.</strong> Never ask a probabilistic model to protect a security or factual invariant that deterministic code can decide in microseconds. Put zero-LLM guards at the send gate, hold secrets outside the untrusted process, and bind every approval to a SHA-256 content hash.</p>
+        </div>
+      </div>
+    </article>
+
+    <nav class="article-nav" aria-label="Continue reading">
+      <a class="article-nav-card" href="./prospect-engine.html">
+        <span class="article-nav-label">Previous Teardown 01</span>
+        <span class="article-nav-title">Why 18 scattered research skills break, and how 5 swappable ports replace SaaS data rent</span>
+      </a>
+      <a class="article-nav-card" href="./anti-overfit-evals.html">
+        <span class="article-nav-label">Next Teardown 03</span>
+        <span class="article-nav-title">Why autonomous coding loops game evals, and how holdout vaults stop fake wins</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">Mark Lerner</p>
+          <p class="footer-note">MIT licensed technical writing grounded in verifiable open-source repositories.</p>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="https://github.com/MarkLernReBar" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/markzlerner" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

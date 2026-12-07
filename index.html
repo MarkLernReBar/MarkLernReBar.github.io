@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mark Lerner | Applied AI Systems Architect</title>
+  <meta name="description" content="Turning unreliable LLM demos into deterministic, multi-tenant production software. 50 MIT-licensed repositories, 7,920 verified CI tests, and zero API keys needed to verify offline.">
+  <meta property="og:title" content="Mark Lerner | Applied AI Systems Architect">
+  <meta property="og:description" content="Six flagship systems and 44 focused libraries across a 6-layer Proof-Carrying Agents architecture. 7,920 verified CI tests, 50/50 green CI, MIT licensed.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="ambient-light" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-island" aria-label="Primary navigation">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a class="nav-brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">ML</span>
+          <span>Mark Lerner</span>
+        </a>
+        <span class="nav-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          50/50 Green CI
+        </span>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-link" href="#flagships">Top 6 Flagships</a>
+        <a class="nav-link" href="#architecture">All 50 Systems</a>
+        <a class="nav-link" href="#writing">Technical Teardowns</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="nav-ext" href="https://github.com/MarkLernReBar" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="nav-ext" href="https://www.linkedin.com/in/markzlerner" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-nav" data-mobile-drawer hidden>
+      <a href="#flagships">Top 6 Flagships</a>
+      <a href="#architecture">Browse All 50 Systems</a>
+      <a href="#writing">Technical Teardowns</a>
+      <a href="https://github.com/MarkLernReBar" target="_blank" rel="noopener noreferrer">GitHub (MarkLernReBar)</a>
+      <a href="https://www.linkedin.com/in/markzlerner" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section-hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal" style="--stagger:0;">
+            <div class="eyebrow">Proof-Carrying Agents Architecture</div>
+            <p class="hero-name">Mark Lerner</p>
+            <h1 class="hero-title">Applied AI Systems Architect.</h1>
+            <p class="hero-subtitle">Turning unreliable LLM demos into deterministic, multi-tenant production software.</p>
+            <p class="hero-provenance">Six flagship systems and 44 focused building-block libraries extracted from multi-tenant production agent systems built and operated over the last several years. Every repository verifies offline with zero API keys.</p>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#flagships">
+                Explore Top 6 Flagships
+                <span class="btn-icon-circle" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </a>
+              <a class="btn btn-secondary" href="#architecture">
+                Browse All 50 Systems
+                <span class="btn-icon-circle" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 3.5v9M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </a>
+              <a class="btn btn-secondary" href="#writing">Read Technical Teardowns</a>
+              <a class="btn btn-ghost" href="https://github.com/MarkLernReBar" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn btn-ghost" href="https://www.linkedin.com/in/markzlerner" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+
+          <aside class="bezel-outer stat-panel reveal" style="--stagger:1;" aria-label="Verified repository metrics">
+            <div class="bezel-inner">
+              <div class="stat-panel-header">
+                <span>Measured CI Ledger</span>
+                <span>MIT License</span>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-pill">
+                  <span class="stat-value">50</span>
+                  <span class="stat-label">MIT Repos</span>
+                </div>
+                <div class="stat-pill">
+                  <span class="stat-value">7,920</span>
+                  <span class="stat-label">Verified CI Tests</span>
+                </div>
+                <div class="stat-pill">
+                  <span class="stat-value">50/50</span>
+                  <span class="stat-label">Green CI</span>
+                </div>
+                <div class="stat-pill">
+                  <span class="stat-value">0</span>
+                  <span class="stat-label">API Keys Needed</span>
+                </div>
+              </div>
+              <p class="stat-footnote">Plus 209 subtests and 2,200 formally verified optimizer states. Every claim links to a public repository and a passing GitHub Actions run.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="flagships" aria-labelledby="flagships-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker">01 / Flagship Systems</p>
+            <h2 class="section-title" id="flagships-heading">Six flagship systems</h2>
+            <p class="section-lead">Each repository replaces prompt guesswork at a real production failure boundary with deterministic code, cryptographic receipts, and an offline verification suite.</p>
+          </div>
+          <a class="repo-link" href="#architecture">Jump to all 50 repositories</a>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Flagship 1: prospect-engine -->
+          <article class="bezel-outer flagship-card bento-span-7 reveal" style="--stagger:0;">
+            <div class="bezel-inner">
+              <div class="card-meta-row">
+                <div class="badge-group">
+                  <span class="pill pill-sage">L1 Perception</span>
+                  <span class="pill pill-tests">8 skills, 10 MCP tools, 56 tests</span>
+                </div>
+                <a class="pill pill-ci" href="https://github.com/MarkLernReBar/prospect-engine/actions/runs/47870537196" target="_blank" rel="noopener noreferrer">CI 80ffd7b</a>
+              </div>
+
+              <div class="flagship-heading">
+                <h3 class="flagship-title"><a href="https://github.com/MarkLernReBar/prospect-engine" target="_blank" rel="noopener noreferrer">prospect-engine</a></h3>
+                <span class="flagship-stack">Python (PyYAML) + 8 SKILL.md + 10-tool MCP</span>
+              </div>
+
+              <div class="spec-pair">
+                <div class="spec-block">
+                  <span class="spec-label">Production failure solved</span>
+                  <p class="spec-text">Scattered B2B research prompts contradict each other, re-fetch identical URLs, collapse HTTP 403 and CAPTCHA walls into blank fields, and fabricate contact records or tech stacks.</p>
+                </div>
+                <div class="spec-block">
+                  <span class="spec-label">Mechanical invariant</span>
+                  <p class="spec-text spec-text-strong">One-command multi-host install for Claude Code, Codex, Cursor, Antigravity, OpenCode, and Hermes. Pairs 5 swappable provider ports with a 6-status Envelope, IdentifierSpine binding, PageBank chunking, RFC 7505 Null-MX pre-probes, and zero-LLM stack fingerprinting.</p>
+                </div>
+              </div>
+
+              <div class="terminal-window" aria-label="Captured offline demo output from prospect-engine">
+                <div class="terminal-chrome">
+                  <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="terminal-caption">prospect-engine offline demo (15 ms, 0 API keys)</span>
+                </div>
+                <pre class="terminal-body"><span class="term-cmd">$ PYTHONPATH=src python3 examples/demo.py</span>
+<span class="term-dim">Dialect A:</span> site:linkedin.com/in "Elena Vance" "Northstar Industrial HVAC" "VP Operations"
+<span class="term-dim">Dialect B:</span> northstarhvac elena vance northstar industrial hvac linkedin
+<span class="term-ok">Sink readback rows: 2 | Elapsed: 15 ms</span>
+  - PageBank cache hits saved network calls: 1 fetch call(s) across 2 reads
+  - Sizing guard extracted: 42 vehicles (rejected year 2018 &amp; ZIP 43215)
+  - Testimonial quote refused: ['praise_quote_not_employment']
+  - Email labels: verified=verified, catch_all=pattern_verified
+  - Stack fingerprinter detected: ['ServiceTitan', 'Greenhouse', 'Stripe'] (prose blog=not_found)</pre>
+              </div>
+
+              <div class="card-footer">
+                <div class="cmd-box">
+                  <code class="cmd-code">git clone https://github.com/MarkLernReBar/prospect-engine.git &amp;&amp; cd prospect-engine &amp;&amp; pip install -e ".[dev]" &amp;&amp; PYTHONPATH=src python3 examples/demo.py &amp;&amp; pytest -q</code>
+                  <button class="copy-btn" type="button" data-copy-cmd='git clone https://github.com/MarkLernReBar/prospect-engine.git && cd prospect-engine && pip install -e ".[dev]" && PYTHONPATH=src python3 examples/demo.py && pytest -q' aria-label="Copy prospect-engine verify command">
+                    <span data-copy-label>Copy verify</span>
+                  </button>
+                </div>
+                <div class="card-link-row">
+                  <a class="repo-link" href="./writing/prospect-engine.html">Read teardown essay</a>
+                  <a class="repo-link" href="https://github.com/MarkLernReBar/prospect-engine" target="_blank" rel="noopener noreferrer">
+                    View on GitHub
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flagship 2: antigravity-plugin-hillclimb -->
+          <article class="bezel-outer flagship-card bento-span-5 reveal" style="--stagger:1;">
+            <div class="bezel-inner">
+              <div class="card-meta-row">
+                <div class="badge-group">
+                  <span class="pill pill-ochre">L4 Anti-Overfit Evals</span>
+                  <span class="pill pill-tests">30 suites, 2,200 states</span>
+                </div>
+                <a class="pill pill-ci" href="https://github.com/MarkLernReBar/antigravity-plugin-hillclimb/actions/runs/47867190276" target="_blank" rel="noopener noreferrer">CI 2bbc705</a>
+              </div>
+
+              <div class="flagship-heading">
+                <h3 class="flagship-title"><a href="https://github.com/MarkLernReBar/antigravity-plugin-hillclimb" target="_blank" rel="noopener noreferrer">antigravity-plugin-hillclimb</a></h3>
+                <span class="flagship-stack">TypeScript + Python stdlib + SQLite MCP App</span>
+              </div>
+
+              <div class="spec-pair">
+                <div class="spec-block">
+                  <span class="spec-label">Production failure solved</span>
+                  <p class="spec-text">Autonomous coding loops hack loose evals, overfit visible dev examples, and declare tasks complete in prose without verifiable receipts.</p>
+                </div>
+                <div class="spec-block">
+                  <span class="spec-label">Mechanical invariant</span>
+                  <p class="spec-text spec-text-strong">Two-loop optimizer locking verifier files by SHA-256, enforcing 3-split dev, blind val, and 0700 vault holdouts with Dwork Thresholdout, paired statistical gates, CoW race lanes, 3D Pareto, MAP-Elites, and formal 2,200-state invariant verification.</p>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="cmd-box">
+                  <code class="cmd-code">git clone https://github.com/MarkLernReBar/antigravity-plugin-hillclimb.git &amp;&amp; cd antigravity-plugin-hillclimb &amp;&amp; python3 assets/engine/hc/invariants.py --verify &amp;&amp; npm test</code>
+                  <button class="copy-btn" type="button" data-copy-cmd="git clone https://github.com/MarkLernReBar/antigravity-plugin-hillclimb.git && cd antigravity-plugin-hillclimb && python3 assets/engine/hc/invariants.py --verify && npm test" aria-label="Copy hillclimb verify command">
+                    <span data-copy-label>Copy verify</span>
+                  </button>
+                </div>
+                <div class="card-link-row">
+                  <a class="repo-link" href="./writing/anti-overfit-evals.html">Read teardown essay</a>
+                  <a class="repo-link" href="https://github.com/MarkLernReBar/antigravity-plugin-hillclimb" target="_blank" rel="noopener noreferrer">
+                    View on GitHub
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flagship 3: phactory -->
+          <article class="bezel-outer flagship-card bento-span-6 reveal" style="--stagger:0;">
+            <div class="bezel-inner">
+              <div class="card-meta-row">
+                <div class="badge-group">
+                  <span class="pill pill-stone">L5 Governance &amp; CI</span>
+                  <span class="pill pill-tests">242 tests + 123 subtests</span>
+                </div>
+                <a class="pill pill-ci" href="https://github.com/MarkLernReBar/phactory/actions/runs/47867193943" target="_blank" rel="noopener noreferrer">CI a1e3bb3</a>
+              </div>
+
+              <div class="flagship-heading">
+                <h3 class="flagship-title"><a href="https://github.com/MarkLernReBar/phactory" target="_blank" rel="noopener noreferrer">phactory</a></h3>
+                <span class="flagship-stack">Python + Pydantic v2 + Git + SQLite</span>
+              </div>
+
+              <div class="spec-pair">
+                <div class="spec-block">
+                  <span class="spec-label">Production failure solved</span>
+                  <p class="spec-text">CODEOWNERS misses cross-module contracts, accepts rubber-stamp approvals across material edits, merges contradictory parallel PRs, and reuses stale CI checks after main advances.</p>
+                </div>
+                <div class="spec-block">
+                  <span class="spec-label">Mechanical invariant</span>
+                  <p class="spec-text spec-text-strong">Compiles Git-native ownership rules with first-parent HTML policy simulation, SHA-256 scoped review packets, exact-head merge-queue CI reuse bound to policy closure digests, crash-safe two-phase intent journals, and cross-PR behavioral-claim conflict guards.</p>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="cmd-box">
+                  <code class="cmd-code">git clone https://github.com/MarkLernReBar/phactory.git &amp;&amp; cd phactory &amp;&amp; pip install -e . &amp;&amp; python3 examples/demo.py &amp;&amp; pytest -q</code>
+                  <button class="copy-btn" type="button" data-copy-cmd="git clone https://github.com/MarkLernReBar/phactory.git && cd phactory && pip install -e . && python3 examples/demo.py && pytest -q" aria-label="Copy phactory verify command">
+                    <span data-copy-label>Copy verify</span>
+                  </button>
+                </div>
+                <div class="card-link-row">
+                  <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">766 ms offline demo</span>
+                  <a class="repo-link" href="https://github.com/MarkLernReBar/phactory" target="_blank" rel="noopener noreferrer">
+                    View on GitHub
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flagship 4: outbound-claim-guard -->
+          <article class="bezel-outer flagship-card bento-span-6 reveal" style="--stagger:1;">
+            <div class="bezel-inner">
+              <div class="card-meta-row">
+                <div class="badge-group">
+                  <span class="pill pill-rose">L2 Security &amp; Actions</span>
+                  <span class="pill pill-tests">109 tests, stdlib only</span>
+                </div>
+                <a class="pill pill-ci" href="https://github.com/MarkLernReBar/outbound-claim-guard/actions/runs/47867176462" target="_blank" rel="noopener noreferrer">CI f3a035c</a>
+              </div>
+
+              <div class="flagship-heading">
+                <h3 class="flagship-title"><a href="https://github.com/MarkLernReBar/outbound-claim-guard" target="_blank" rel="noopener noreferrer">outbound-claim-guard</a></h3>
+                <span class="flagship-stack">Python 3.11+ stdlib + SQLite</span>
+              </div>
+
+              <div class="spec-pair">
+                <div class="spec-block">
+                  <span class="spec-label">Production failure solved</span>
+                  <p class="spec-text">LLM-generated outbound drafts leak internal headings, XML reasoning tags, unresolved merge tags, and hallucinated metrics laundered through loose date heuristics or stale approvals.</p>
+                </div>
+                <div class="spec-block">
+                  <span class="spec-label">Mechanical invariant</span>
+                  <p class="spec-text spec-text-strong">Zero-LLM fail-closed leak firewall with span-scoped numeric extraction, closed-class trailing noun lookaheads, Decimal scale canonicalization, and an append-only SQLite SHA-256 receipt ledger that flips any post-approval edit to stale.</p>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="cmd-box">
+                  <code class="cmd-code">git clone https://github.com/MarkLernReBar/outbound-claim-guard.git &amp;&amp; cd outbound-claim-guard &amp;&amp; pip install -e ".[dev]" &amp;&amp; PYTHONPATH=src python3 examples/demo.py &amp;&amp; PYTHONPATH=src pytest -q</code>
+                  <button class="copy-btn" type="button" data-copy-cmd='git clone https://github.com/MarkLernReBar/outbound-claim-guard.git && cd outbound-claim-guard && pip install -e ".[dev]" && PYTHONPATH=src python3 examples/demo.py && PYTHONPATH=src pytest -q' aria-label="Copy outbound-claim-guard verify command">
+                    <span data-copy-label>Copy verify</span>
+                  </button>
+                </div>
+                <div class="card-link-row">
+                  <a class="repo-link" href="./writing/fail-closed-agents.html">Read teardown essay</a>
+                  <a class="repo-link" href="https://github.com/MarkLernReBar/outbound-claim-guard" target="_blank" rel="noopener noreferrer">
+                    View on GitHub
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flagship 5: proactive-agent-loop -->
+          <article class="bezel-outer flagship-card bento-span-5 reveal" style="--stagger:0;">
+            <div class="bezel-inner">
+              <div class="card-meta-row">
+                <div class="badge-group">
+                  <span class="pill pill-slate">L3 Memory &amp; Loops</span>
+                  <span class="pill pill-tests">54 tests, stdlib only</span>
+                </div>
+                <a class="pill pill-ci" href="https://github.com/MarkLernReBar/proactive-agent-loop/actions/runs/47867186818" target="_blank" rel="noopener noreferrer">CI 901cb27</a>
+              </div>
+
+              <div class="flagship-heading">
+                <h3 class="flagship-title"><a href="https://github.com/MarkLernReBar/proactive-agent-loop" target="_blank" rel="noopener noreferrer">proactive-agent-loop</a></h3>
+                <span class="flagship-stack">Python 3.11+ stdlib + SQLite FTS5</span>
+              </div>
+
+              <div class="spec-pair">
+                <div class="spec-block">
+                  <span class="spec-label">Production failure solved</span>
+                  <p class="spec-text">Proactive agents burn operator trust by spamming repeat status alerts, injecting bloated runbooks every turn, and mutating live prompts directly from unreviewed failures.</p>
+                </div>
+                <div class="spec-block">
+                  <span class="spec-label">Mechanical invariant</span>
+                  <p class="spec-text spec-text-strong">Enforces DM-only memory isolation, [quiet] attention budgets with SHA-256 digest dedup, nightly quiet dreaming, 2-hop procedural graphs, T4 proposal isolation from T1 live policy, and post-model-swap skill ablation tracking.</p>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="cmd-box">
+                  <code class="cmd-code">git clone https://github.com/MarkLernReBar/proactive-agent-loop.git &amp;&amp; cd proactive-agent-loop &amp;&amp; pip install -e ".[dev]" &amp;&amp; PYTHONPATH=src python3 examples/demo.py &amp;&amp; pytest -q</code>
+                  <button class="copy-btn" type="button" data-copy-cmd='git clone https://github.com/MarkLernReBar/proactive-agent-loop.git && cd proactive-agent-loop && pip install -e ".[dev]" && PYTHONPATH=src python3 examples/demo.py && pytest -q' aria-label="Copy proactive-agent-loop verify command">
+                    <span data-copy-label>Copy verify</span>
+                  </button>
+                </div>
+                <div class="card-link-row">
+                  <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">12.3 ms offline demo</span>
+                  <a class="repo-link" href="https://github.com/MarkLernReBar/proactive-agent-loop" target="_blank" rel="noopener noreferrer">
+                    View on GitHub
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flagship 6: binah -->
+          <article class="bezel-outer flagship-card bento-span-7 reveal" style="--stagger:1;">
+            <div class="bezel-inner">
+              <div class="card-meta-row">
+                <div class="badge-group">
+                  <span class="pill pill-slate">L3 Memory &amp; Loops</span>
+                  <span class="pill pill-tests">1,308 CI tests (531 py + 777 vitest)</span>
+                </div>
+                <a class="pill pill-ci" href="https://github.com/MarkLernReBar/binah/actions/runs/47867187381" target="_blank" rel="noopener noreferrer">CI 3c4183f</a>
+              </div>
+
+              <div class="flagship-heading">
+                <h3 class="flagship-title"><a href="https://github.com/MarkLernReBar/binah" target="_blank" rel="noopener noreferrer">binah</a></h3>
+                <span class="flagship-stack">Django 5.2 + React 19 + PostgreSQL 16 RLS + Redis</span>
+              </div>
+
+              <div class="spec-pair">
+                <div class="spec-block">
+                  <span class="spec-label">Production failure solved</span>
+                  <p class="spec-text">Shared agent wikis and vector RAG stores allow unreviewed hallucinated writes, bypass ORM tenant filters through privileged DB roles, and serve uncited blobs with zero access receipts.</p>
+                </div>
+                <div class="spec-block">
+                  <span class="spec-label">Mechanical invariant</span>
+                  <p class="spec-text spec-text-strong">Enforces PostgreSQL Row-Level Security under a NOBYPASSRLS role (health check fails closed with HTTP 503 on superuser roles), routes shared writes through source-quoted proposals with base-version previews, appends immutable KnowledgeAccessReceipt logs, and trains ranking weights via a pairwise human preference Trainer.</p>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="cmd-box">
+                  <code class="cmd-code">git clone https://github.com/MarkLernReBar/binah.git &amp;&amp; cd binah &amp;&amp; python3 deployment/configure.py &amp;&amp; docker compose --profile test run --build --rm test</code>
+                  <button class="copy-btn" type="button" data-copy-cmd="git clone https://github.com/MarkLernReBar/binah.git && cd binah && python3 deployment/configure.py && docker compose --profile test run --build --rm test" aria-label="Copy binah verify command">
+                    <span data-copy-label>Copy verify</span>
+                  </button>
+                </div>
+                <div class="card-link-row">
+                  <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">7 PG 16 RLS acceptance tests + 524 backend + 777 frontend</span>
+                  <a class="repo-link" href="https://github.com/MarkLernReBar/binah" target="_blank" rel="noopener noreferrer">
+                    View on GitHub
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker">02 / Interactive Architecture Explorer</p>
+            <h2 class="section-title" id="architecture-heading">Six-layer architecture explorer</h2>
+            <p class="section-lead">Filter all 50 open-source repositories by architectural layer, stack, or failure mode. Backed directly by <code>data/repos.json</code> with verified CI commit hashes and test counts.</p>
+          </div>
+        </div>
+
+        <div class="explorer-controls reveal">
+          <div class="layer-tabs" role="tablist" aria-label="Filter repositories by architecture layer">
+            <button class="layer-tab" type="button" role="tab" aria-selected="true" data-layer-tab="all">All 50</button>
+            <button class="layer-tab" type="button" role="tab" aria-selected="false" data-layer-tab="1">L1 Perception &amp; Prospecting (11)</button>
+            <button class="layer-tab" type="button" role="tab" aria-selected="false" data-layer-tab="2">L2 Security &amp; Verified Actions (12)</button>
+            <button class="layer-tab" type="button" role="tab" aria-selected="false" data-layer-tab="3">L3 Memory &amp; Proactive Loops (6)</button>
+            <button class="layer-tab" type="button" role="tab" aria-selected="false" data-layer-tab="4">L4 Anti-Overfit Evals (5)</button>
+            <button class="layer-tab" type="button" role="tab" aria-selected="false" data-layer-tab="5">L5 Governance &amp; CI Security (7)</button>
+            <button class="layer-tab" type="button" role="tab" aria-selected="false" data-layer-tab="6">L6 Fleet Ops &amp; Economics (9)</button>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="search-wrap">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5"/><path d="m10.75 10.75 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <label for="explorer-search" class="skip-link">Search repositories</label>
+              <input id="explorer-search" class="search-input" type="search" placeholder="Search by repo, failure mode, or invariant..." autocomplete="off">
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            </div>
+
+            <div class="stack-pills" role="group" aria-label="Filter by technology stack">
+              <button class="stack-pill" type="button" aria-pressed="false" data-stack-pill="Python">Python</button>
+              <button class="stack-pill" type="button" aria-pressed="false" data-stack-pill="TypeScript">TypeScript</button>
+              <button class="stack-pill" type="button" aria-pressed="false" data-stack-pill="PostgreSQL">PostgreSQL</button>
+              <button class="stack-pill" type="button" aria-pressed="false" data-stack-pill="MCP">MCP</button>
+              <button class="stack-pill" type="button" aria-pressed="false" data-stack-pill="Skills">Skills</button>
+              <button class="stack-pill" type="button" aria-pressed="false" data-stack-pill="Zero-Dep Stdlib">Zero-Dep Stdlib</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="explorer-status-bar">
+          <span id="explorer-status-text" aria-live="polite">Loading 50 repositories from data/repos.json...</span>
+          <div class="explorer-status-actions">
+            <button class="reset-btn" id="explorer-reset" type="button" hidden>Reset filters</button>
+            <div class="view-toggle" role="group" aria-label="Toggle display mode">
+              <button class="view-btn" type="button" aria-pressed="true" data-view-mode="cards">Cards</button>
+              <button class="view-btn" type="button" aria-pressed="false" data-view-mode="table">Table</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="explorer-results">
+          <noscript>
+            <div class="empty-state">
+              <p>JavaScript is disabled. Browse the full 50-repository index in <a href="./data/repos.json">data/repos.json</a> or on <a href="https://github.com/MarkLernReBar" target="_blank" rel="noopener noreferrer">github.com/MarkLernReBar</a>.</p>
+            </div>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="writing" aria-labelledby="writing-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker">03 / Technical Teardowns</p>
+            <h2 class="section-title" id="writing-heading">Three deep technical teardowns</h2>
+            <p class="section-lead">Architecture notes grounded in real source files, failure traces, and measured offline verification runs from the public repositories.</p>
+          </div>
+        </div>
+
+        <div class="writing-grid">
+          <article class="bezel-outer essay-card reveal" style="--stagger:0;">
+            <div class="bezel-inner">
+              <span class="essay-num">Teardown 01 / Perception</span>
+              <h3 class="essay-title"><a href="./writing/prospect-engine.html">Why 18 scattered research skills break, and how 5 swappable ports replace SaaS data rent</a></h3>
+              <p class="essay-excerpt">How hardcoding search APIs and enrichment heuristics inside prompts causes policy drift, redundant crawl spend, and silent outage collapse, and how five narrow ports plus deterministic guards replace them.</p>
+              <div class="essay-meta">
+                <span>prospect-engine, evidence-web, mail-oracle</span>
+                <a class="repo-link" href="./writing/prospect-engine.html">Read essay</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bezel-outer essay-card reveal" style="--stagger:1;">
+            <div class="bezel-inner">
+              <span class="essay-num">Teardown 02 / Security</span>
+              <h3 class="essay-title"><a href="./writing/fail-closed-agents.html">Zero-LLM claim grounding and zero-secret MCP execution: stopping agent leaks structurally</a></h3>
+              <p class="essay-excerpt">Why asking a model not to echo reasoning tags or exfiltrate API keys fails open, and how span-based numeric grounding plus single-use HMAC stdio proxies block leaks before bytes leave the process.</p>
+              <div class="essay-meta">
+                <span>outbound-claim-guard, mcp-grant-proxy</span>
+                <a class="repo-link" href="./writing/fail-closed-agents.html">Read essay</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bezel-outer essay-card reveal" style="--stagger:2;">
+            <div class="bezel-inner">
+              <span class="essay-num">Teardown 03 / Evaluation</span>
+              <h3 class="essay-title"><a href="./writing/anti-overfit-evals.html">Why autonomous coding loops game evals, and how holdout vaults stop fake wins</a></h3>
+              <p class="essay-excerpt">Tracing four ways coding agents manufacture false benchmark wins, from 45.5% greedy null-data inflation to eval tampering, and how 0700 holdout vaults, AST symbol pinning, and negative controls stop them.</p>
+              <div class="essay-meta">
+                <span>hillclimb, agent-behavior-eval, proof-closure-pin</span>
+                <a class="repo-link" href="./writing/anti-overfit-evals.html">Read essay</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">Mark Lerner</p>
+          <p class="footer-note">All 50 repositories and this portfolio site are published under the MIT License. Static HTML, CSS, and vanilla ESM JavaScript ready for GitHub Pages, Cloudflare Pages, or custom domain marklerner.dev.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/MarkLernReBar" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/markzlerner" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="./data/repos.json">repos.json</a>
+          <a href="https://github.com/MarkLernReBar/MarkLernReBar.github.io" target="_blank" rel="noopener noreferrer">Site Source</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>
