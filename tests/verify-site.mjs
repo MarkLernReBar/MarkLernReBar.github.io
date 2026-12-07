@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 
 const HTML_FILES = [
   'index.html',
-  'writing/prospect-engine.html',
+  'writing/openprospect.html',
   'writing/fail-closed-agents.html',
   'writing/anti-overfit-evals.html',
 ];
@@ -148,9 +148,9 @@ test('assets/app.js filterRepos and sumVerifiedTests work across layers, search,
   assert.ok(pgMcp.some((r) => r.name === 'binah'));
   assert.ok(pgMcp.some((r) => r.name === 'pg-rls-shield'));
 
-  const prospect = filterRepos(all, { layer: '1', stacks: ['MCP', 'Skills'], query: 'prospect-engine' });
+  const prospect = filterRepos(all, { layer: '1', stacks: ['MCP', 'Skills'], query: 'openprospect' });
   assert.equal(prospect.length, 1);
-  assert.equal(prospect[0].name, 'prospect-engine');
+  assert.equal(prospect[0].name, 'openprospect');
 });
 
 test('all local asset and article links resolve on disk across index.html and writing/*.html', () => {

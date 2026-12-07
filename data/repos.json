@@ -60,8 +60,8 @@
   ],
   "repos": [
     {
-      "name": "prospect-engine",
-      "url": "https://github.com/MarkLernReBar/prospect-engine",
+      "name": "openprospect",
+      "url": "https://github.com/MarkLernReBar/openprospect",
       "layer": 1,
       "layerCode": "L1",
       "flagship": true,
@@ -74,11 +74,10 @@
       "tests": 58,
       "testsLabel": "58 passed + 13 ms demo",
       "failureSolved": "Conflicting research prompts burn crawl budgets, collapse HTTP outages into negative findings, and fabricate contacts or software stacks.",
-      "guarantee": "Provider-agnostic B2B prospect research and enrichment plugin with 5 swappable ports, 8 skills, 10 deterministic stdio MCP tools, and one-command install for Claude Code, Codex, Cursor, Antigravity, OpenCode, and Hermes.",
-      "quickstart": "git clone https://github.com/MarkLernReBar/prospect-engine.git && cd prospect-engine && pip install -e \".[dev]\" && PYTHONPATH=src python3 examples/demo.py && pytest -q",
-      "ciHead": "80ffd7b",
-      "ciRunId": 47883598151,
-      "ciSha": "478117e"
+      "guarantee": "OpenProspect is an open-source, provider-agnostic B2B prospect research and enrichment plugin with 5 swappable ports, 8 skills, 10 deterministic stdio MCP tools, and one-command install for Claude Code, Codex, Cursor, Antigravity, OpenCode, and Hermes.",
+      "quickstart": "git clone https://github.com/MarkLernReBar/openprospect.git && cd openprospect && pip install -e \".[dev]\" && openprospect run-demo && openprospect install --host all --dry-run && pytest -q",
+      "ciHead": "478117e",
+      "ciRunId": 47883598151
     },
     {
       "name": "domain-footprint-probe",

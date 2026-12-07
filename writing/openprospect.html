@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why 18 scattered research skills break, and how 5 swappable ports replace SaaS data rent | Mark Lerner</title>
-  <meta name="description" content="How hardcoding search APIs and heuristics inside research prompts causes policy drift and crawl waste, and how prospect-engine replaces them with five narrow ports and deterministic guards.">
+  <meta name="description" content="How hardcoding search APIs and heuristics inside research prompts causes policy drift and crawl waste, and how OpenProspect (openprospect) replaces them with five narrow ports and deterministic guards.">
   <meta name="theme-color" content="#FAF9F6">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
       </div>
 
       <div class="nav-actions">
-        <a class="nav-ext" href="https://github.com/MarkLernReBar/prospect-engine" target="_blank" rel="noopener noreferrer">prospect-engine</a>
+        <a class="nav-ext" href="https://github.com/MarkLernReBar/openprospect" target="_blank" rel="noopener noreferrer">openprospect</a>
         <a class="nav-ext" href="https://github.com/MarkLernReBar" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
 
@@ -49,7 +49,7 @@
       <a href="../index.html#flagships">Top 6 Flagships</a>
       <a href="../index.html#architecture">All 50 Systems</a>
       <a href="../index.html#writing">All Teardowns</a>
-      <a href="https://github.com/MarkLernReBar/prospect-engine" target="_blank" rel="noopener noreferrer">prospect-engine on GitHub</a>
+      <a href="https://github.com/MarkLernReBar/openprospect" target="_blank" rel="noopener noreferrer">OpenProspect on GitHub</a>
     </div>
   </header>
 
@@ -63,7 +63,7 @@
         <p class="article-dek">Teams grow B2B research agents by appending one prompt file per vendor and workflow. By skill number eighteen, those prompts contradict each other, re-crawl the same pages, and turn HTTP 403 walls into silent blank rows.</p>
         <div class="article-meta">
           <span>Repos dissected:</span>
-          <a href="https://github.com/MarkLernReBar/prospect-engine" target="_blank" rel="noopener noreferrer">prospect-engine (58 tests)</a>
+          <a href="https://github.com/MarkLernReBar/openprospect" target="_blank" rel="noopener noreferrer">openprospect (58 tests)</a>
           <span>|</span>
           <a href="https://github.com/MarkLernReBar/evidence-web" target="_blank" rel="noopener noreferrer">evidence-web (208 tests)</a>
           <span>|</span>
@@ -80,7 +80,7 @@
 
         <p>Across real multi-tenant enrichment runs, one cost ratio dominates everything else. Judging supplied text costs roughly 100x less than fetching a new page. Deterministic code extracts counts, emails, and operational software faster and more accurately than any model. Models should judge meaning only, never transport state or regex extraction.</p>
 
-        <p><a href="https://github.com/MarkLernReBar/prospect-engine" target="_blank" rel="noopener noreferrer">prospect-engine</a> replaces scattered skills with a four-plane architecture: five narrow Python ports configured in <code>providers.yaml</code>, a strict 6-status output contract enforced in Python, eight progressive-disclosure skills (<code>00-research-core</code> through <code>07-tam-campaign-orchestrator</code>), and ten deterministic stdio MCP tools.</p>
+        <p><a href="https://github.com/MarkLernReBar/openprospect" target="_blank" rel="noopener noreferrer">OpenProspect</a> (<code>openprospect</code>) replaces scattered skills with a four-plane architecture: five narrow Python ports configured in <code>providers.yaml</code>, a strict 6-status output contract enforced in Python, eight progressive-disclosure skills (<code>00-research-core</code> through <code>07-tam-campaign-orchestrator</code>), and ten deterministic stdio MCP tools.</p>
 
         <h2>Five swappable ports kill vendor lock-in</h2>
 
@@ -98,7 +98,7 @@
             <tbody>
               <tr>
                 <td><code>SearchPort</code></td>
-                <td>Auto-detect query syntax (Dialect A operator queries versus Dialect B plain-keyword queries) via <code>prospect_compile_query</code>.</td>
+                <td>Auto-detect query syntax (Dialect A operator queries versus Dialect B plain-keyword queries) via <code>openprospect_compile_query</code>.</td>
                 <td>Quotebank relays, Firecrawl, Brave, Serper, Tavily, Exa, SearXNG, or MCP search.</td>
               </tr>
               <tr>
@@ -131,7 +131,7 @@
 
         <p>In naive research pipelines, every missing value becomes <code>null</code> or <code>not_found</code>. Downstream operators cannot tell whether a prospect lacks a scheduling portal or whether a bot wall served an HTTP 200 challenge page.</p>
 
-        <p><code>prospect-engine</code> enforces a six-status <code>Envelope</code> across every skill and MCP tool: <code>resolved</code>, <code>not_found</code>, <code>held</code>, <code>insufficient_input</code>, <code>provider_failure</code>, and <code>budget_exhausted</code>. Under the hood, <a href="https://github.com/MarkLernReBar/evidence-web" target="_blank" rel="noopener noreferrer">evidence-web</a> (208 tests) guards the fetch layer with <code>assess_transport</code> in <code>serp_guard</code>. It emits <code>verdict="challenge"</code> on HTTP 200 CAPTCHAs, fails closed as <code>verdict="unverified_empty"</code> when an upstream engine drops silently without a registered empty-state marker, pins resolved public IPs across HTTP 302 redirect hops to stop SSRF, and uses CDP <code>ax_observe</code> to mark unhydrated JavaScript shells as <code>negativeEvidenceAllowed=False</code>.</p>
+        <p><code>openprospect</code> enforces a six-status <code>Envelope</code> across every skill and MCP tool: <code>resolved</code>, <code>not_found</code>, <code>held</code>, <code>insufficient_input</code>, <code>provider_failure</code>, and <code>budget_exhausted</code>. Under the hood, <a href="https://github.com/MarkLernReBar/evidence-web" target="_blank" rel="noopener noreferrer">evidence-web</a> (208 tests) guards the fetch layer with <code>assess_transport</code> in <code>serp_guard</code>. It emits <code>verdict="challenge"</code> on HTTP 200 CAPTCHAs, fails closed as <code>verdict="unverified_empty"</code> when an upstream engine drops silently without a registered empty-state marker, pins resolved public IPs across HTTP 302 redirect hops to stop SSRF, and uses CDP <code>ax_observe</code> to mark unhydrated JavaScript shells as <code>negativeEvidenceAllowed=False</code>.</p>
 
         <div class="callout">
           <p><strong>Zero forced-fill rule.</strong> When evidence is thin, ambiguous, or missing, the pipeline emits <code>held</code> or <code>not_found</code> instead of fabricating a contact anecdote, guessing a software vendor from blog copy, or overwriting an existing CRM email with a blank cell.</p>
@@ -144,16 +144,16 @@
         <ul>
           <li><strong>Entity binding (<code>IdentifierSpine</code>).</strong> A company domain binds only with at least one authoritative filing or at least two independent corroborating keys. Generic brand collisions hold, toll-free switchboards are rejected, and pass-2 refusal memory stops repeat false binds.</li>
           <li><strong>Sizing extraction guard.</strong> Numeric counters keep observed vehicle, unit, or facility counts while stripping surrounding calendar years (such as <code>2018</code>) and postal ZIP codes (such as <code>43215</code>).</li>
-          <li><strong>Person and testimonial guard.</strong> <code>prospect_extract_people</code> refuses customer praise quotes (<code>praise_quote_not_employment</code>) and demo roster placeholders instead of promoting reviewers into company officers.</li>
-          <li><strong>Zero-LLM stack fingerprinting.</strong> <code>prospect_fingerprint_stack</code> inspects scripts, iframes, and live portal links (such as a ServiceTitan scheduler iframe or a Greenhouse jobs board), refusing to count prose-only blog posts as active deployments.</li>
+          <li><strong>Person and testimonial guard.</strong> <code>openprospect_extract_people</code> refuses customer praise quotes (<code>praise_quote_not_employment</code>) and demo roster placeholders instead of promoting reviewers into company officers.</li>
+          <li><strong>Zero-LLM stack fingerprinting.</strong> <code>openprospect_fingerprint_stack</code> inspects scripts, iframes, and live portal links (such as a ServiceTitan scheduler iframe or a Greenhouse jobs board), refusing to count prose-only blog posts as active deployments.</li>
           <li><strong>Honest email verification (<code>mail-oracle</code>).</strong> <a href="https://github.com/MarkLernReBar/mail-oracle" target="_blank" rel="noopener noreferrer">mail-oracle</a> (128 tests) runs raw RFC 1035 DNS, learns domain patterns across a 4-tier Rosetta Stone lattice requiring at least two coworkers (<code>MIN_PATTERN_CORROBORATION = 2</code>), and enforces <code>fv=0</code> so catch-all mailboxes label honestly as <code>pattern_verified</code> instead of masquerading as <code>verified</code>.</li>
         </ul>
 
         <h2>Measured offline proof</h2>
 
-        <p>Every guard runs locally in 15 milliseconds with zero API keys via the cassette demonstration in <code>prospect-engine</code>:</p>
+        <p>Every guard runs locally in 15 milliseconds with zero API keys via the cassette demonstration in <code>openprospect</code>:</p>
 
-        <pre><code>$ PYTHONPATH=src python3 examples/demo.py
+        <pre><code>$ openprospect run-demo
 Dialect A: site:linkedin.com/in "Elena Vance" "Northstar Industrial HVAC" "VP Operations"
 Dialect B: northstarhvac elena vance northstar industrial hvac linkedin
 
@@ -171,7 +171,7 @@ Guard highlights:
   - Merge-only preserved email after blank upsert: elena.vance@northstarhvac.example
   - Stack fingerprinter detected: ['ServiceTitan', 'Greenhouse', 'Stripe'] (prose-only blog status=not_found)</code></pre>
 
-        <p>With one command (<code>prospect-engine install --host all</code>), those same 8 skills, 10 MCP tools, and rules install across Claude Code, Codex, Cursor, Antigravity, OpenCode, and Hermes. Replacing SaaS data rent does not require a bigger prompt. It requires banking every page once, separating outages from negative findings, and letting deterministic code hold every invariant.</p>
+        <p>With one command (<code>openprospect install --host all</code>), those same 8 skills, 10 MCP tools, and rules install across Claude Code, Codex, Cursor, Antigravity, OpenCode, and Hermes. Replacing SaaS data rent does not require a bigger prompt. It requires banking every page once, separating outages from negative findings, and letting deterministic code hold every invariant.</p>
       </div>
     </article>
 
