@@ -75,13 +75,13 @@ const AI_SLOP_PATTERNS = [
 
 const HANDLE_MASK = new RegExp(['Mark', 'Lern', 'Re', 'Bar'].join(''), 'gi');
 
-test('data/repos.json contains all 50 verified repositories summing to 7,920 CI tests', () => {
+test('data/repos.json contains all 50 verified repositories summing to 7,922 CI tests', () => {
   const raw = fs.readFileSync(path.join(ROOT, 'data/repos.json'), 'utf8');
   const data = JSON.parse(raw);
 
   assert.equal(data.repos.length, 50, 'Expected exactly 50 repositories');
   assert.equal(data.meta.repoCount, 50);
-  assert.equal(data.meta.verifiedTestCount, 7920);
+  assert.equal(data.meta.verifiedTestCount, 7922);
   assert.equal(data.meta.greenCiCount, 50);
 
   const seen = new Set();
@@ -110,7 +110,7 @@ test('data/repos.json contains all 50 verified repositories summing to 7,920 CI 
     layerCounts.set(repo.layer, (layerCounts.get(repo.layer) || 0) + 1);
   }
 
-  assert.equal(testSum, 7920, `Expected test sum 7920, got ${testSum}`);
+  assert.equal(testSum, 7922, `Expected test sum 7922, got ${testSum}`);
   assert.equal(flagshipCount, 6, 'Expected exactly 6 flagship systems');
 
   const expectedLayers = new Map([
@@ -131,7 +131,7 @@ test('assets/app.js filterRepos and sumVerifiedTests work across layers, search,
   const all = data.repos;
 
   assert.equal(filterRepos(all).length, 50);
-  assert.equal(sumVerifiedTests(all), 7920);
+  assert.equal(sumVerifiedTests(all), 7922);
   assert.equal(filterRepos(all, { layer: '1' }).length, 11);
   assert.equal(filterRepos(all, { layer: '2' }).length, 12);
   assert.equal(filterRepos(all, { layer: '3' }).length, 6);

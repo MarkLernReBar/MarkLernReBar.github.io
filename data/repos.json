@@ -3,7 +3,7 @@
     "owner": "Mark Lerner",
     "githubHandle": "MarkLernReBar",
     "repoCount": 50,
-    "verifiedTestCount": 7920,
+    "verifiedTestCount": 7922,
     "subtestCount": 209,
     "invariantStateCount": 2200,
     "greenCiCount": 50
@@ -66,14 +66,19 @@
       "layerCode": "L1",
       "flagship": true,
       "stack": "Python (PyYAML) + 8 SKILL.md + 10-tool MCP",
-      "stackTags": ["Python", "MCP", "Skills"],
-      "tests": 56,
-      "testsLabel": "56 passed + 15 ms demo",
+      "stackTags": [
+        "Python",
+        "MCP",
+        "Skills"
+      ],
+      "tests": 58,
+      "testsLabel": "58 passed + 13 ms demo",
       "failureSolved": "Conflicting research prompts burn crawl budgets, collapse HTTP outages into negative findings, and fabricate contacts or software stacks.",
       "guarantee": "Provider-agnostic B2B prospect research and enrichment plugin with 5 swappable ports, 8 skills, 10 deterministic stdio MCP tools, and one-command install for Claude Code, Codex, Cursor, Antigravity, OpenCode, and Hermes.",
       "quickstart": "git clone https://github.com/MarkLernReBar/prospect-engine.git && cd prospect-engine && pip install -e \".[dev]\" && PYTHONPATH=src python3 examples/demo.py && pytest -q",
       "ciHead": "80ffd7b",
-      "ciRunId": 47870537196
+      "ciRunId": 47883598151,
+      "ciSha": "478117e"
     },
     {
       "name": "domain-footprint-probe",
@@ -82,7 +87,10 @@
       "layerCode": "L1",
       "flagship": false,
       "stack": "Python (PyYAML) + SKILL.md",
-      "stackTags": ["Python", "Skills"],
+      "stackTags": [
+        "Python",
+        "Skills"
+      ],
       "tests": 57,
       "testsLabel": "57 passed + 10.4 ms demo",
       "failureSolved": "Research pipelines guess operational software from blog prose, inflate inventory counts from marketing copy, and run unverified scraper code.",
@@ -97,7 +105,10 @@
       "layerCode": "L1",
       "flagship": false,
       "stack": "Python + FastAPI + MCP",
-      "stackTags": ["Python", "MCP"],
+      "stackTags": [
+        "Python",
+        "MCP"
+      ],
       "tests": 191,
       "testsLabel": "191 passed",
       "failureSolved": "Self-hosted scrapers expose internal networks and cloud metadata to SSRF, while hosted crawlers bill per page with opaque limits.",
@@ -112,7 +123,10 @@
       "layerCode": "L1",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 55,
       "testsLabel": "55 passed + 2 ms demo",
       "failureSolved": "Cold-start discovery pipelines burn budget on dead channels, trust thresholds fit to tiny samples, and distort cohort averages on single conglomerate outliers.",
@@ -127,7 +141,9 @@
       "layerCode": "L1",
       "flagship": false,
       "stack": "Python (pydantic, pyyaml, httpx)",
-      "stackTags": ["Python"],
+      "stackTags": [
+        "Python"
+      ],
       "tests": 143,
       "testsLabel": "143 passed",
       "failureSolved": "Free-text LLM classifiers hallucinate citations and skip abstention when prompts ask for JSON guesses over noisy records.",
@@ -142,7 +158,9 @@
       "layerCode": "L1",
       "flagship": false,
       "stack": "Python (pydantic, bs4, httpx)",
-      "stackTags": ["Python"],
+      "stackTags": [
+        "Python"
+      ],
       "tests": 208,
       "testsLabel": "208 passed",
       "failureSolved": "HTTP 200 CAPTCHAs, silent engine shedding, unhydrated JS shells, and 302 SSRF redirects turn transport failures into confident wrong facts.",
@@ -157,7 +175,9 @@
       "layerCode": "L1",
       "flagship": false,
       "stack": "TypeScript (CF Workers, R2, DO, Vercel)",
-      "stackTags": ["TypeScript"],
+      "stackTags": [
+        "TypeScript"
+      ],
       "tests": 29,
       "testsLabel": "29 passed + 35 ms replay",
       "failureSolved": "Paid search APIs and repeated page scrapes inflate research spend while unverified agent summaries lose byte-level quote provenance.",
@@ -172,7 +192,10 @@
       "layerCode": "L1",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 47,
       "testsLabel": "47 passed",
       "failureSolved": "Research pipelines promote prompt-injected HTML, fabricated quotes, and stale snapshots directly into accepted company facts.",
@@ -187,7 +210,10 @@
       "layerCode": "L1",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 128,
       "testsLabel": "128 passed",
       "failureSolved": "Blind email guessing burns sender domains on catch-all MX hosts, transient DNS errors, and misattributed DBA employers.",
@@ -202,7 +228,11 @@
       "layerCode": "L1",
       "flagship": false,
       "stack": "Python stdlib + SKILL.md",
-      "stackTags": ["Python", "Skills", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Skills",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 73,
       "testsLabel": "73 passed",
       "failureSolved": "Unmeasured web-research prompts drift on domain binding and invent contacts instead of refusing thin evidence.",
@@ -217,7 +247,9 @@
       "layerCode": "L1",
       "flagship": false,
       "stack": "Python + FastAPI",
-      "stackTags": ["Python"],
+      "stackTags": [
+        "Python"
+      ],
       "tests": 25,
       "testsLabel": "25 passed",
       "failureSolved": "Flat mobile enrichment calls redundant vendors, pays for identity checks on landlines, and re-bills identical phone numbers.",
@@ -232,7 +264,10 @@
       "layerCode": "L2",
       "flagship": true,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 109,
       "testsLabel": "109 passed",
       "failureSolved": "AI-generated outbound emails leak prompt headings, XML reasoning tags, unresolved merge tags, and hallucinated metrics to external recipients.",
@@ -248,7 +283,10 @@
       "layerCode": "L2",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 60,
       "testsLabel": "60 passed",
       "failureSolved": "Multi-object CRM mutations duplicate records on timeout, drift after human approval, and crash whole batches on missing custom fields.",
@@ -263,7 +301,10 @@
       "layerCode": "L2",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 56,
       "testsLabel": "56 passed",
       "failureSolved": "Autonomous agents spoof tenant IDs, smuggle extra tool arguments, replay pagination cursors across queries, and overrun policy budgets.",
@@ -278,7 +319,10 @@
       "layerCode": "L2",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 65,
       "testsLabel": "65 passed",
       "failureSolved": "Fall-through webhook verifiers allow attackers to strip modern signature headers and replay captured payloads against legacy auth checks.",
@@ -293,7 +337,10 @@
       "layerCode": "L2",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 158,
       "testsLabel": "158 passed",
       "failureSolved": "Unicode domain confusables, host-tenant mismatches, and loose custom-auth state transitions allow cross-tenant SSO takeover and MFA bypasses.",
@@ -308,7 +355,11 @@
       "layerCode": "L2",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "MCP", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "MCP",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 133,
       "testsLabel": "133 passed",
       "failureSolved": "Raw API keys in agent environment variables leak via prompt injection, crash dumps, and debug logs, while parallel bursts overrun spend caps.",
@@ -323,7 +374,9 @@
       "layerCode": "L2",
       "flagship": false,
       "stack": "Python + Pydantic",
-      "stackTags": ["Python"],
+      "stackTags": [
+        "Python"
+      ],
       "tests": 65,
       "testsLabel": "65 passed",
       "failureSolved": "Tool validation errors copy pasted API keys, tokens, and contact PII back into model error traces, logs, and transcripts.",
@@ -338,7 +391,9 @@
       "layerCode": "L2",
       "flagship": false,
       "stack": "Python + Pydantic",
-      "stackTags": ["Python"],
+      "stackTags": [
+        "Python"
+      ],
       "tests": 277,
       "testsLabel": "277 passed",
       "failureSolved": "Streaming agent runs lose events on disconnect, permit cross-tenant cursor replay, and leave unverified audit trails.",
@@ -353,7 +408,10 @@
       "layerCode": "L2",
       "flagship": false,
       "stack": "Python + Django 4.2-6.x",
-      "stackTags": ["Python", "PostgreSQL"],
+      "stackTags": [
+        "Python",
+        "PostgreSQL"
+      ],
       "tests": 77,
       "testsLabel": "77 passed",
       "failureSolved": "Worker crashes between external API writes and database commits cause double-charges, revoked-mandate sends, and orphaned side effects.",
@@ -368,7 +426,10 @@
       "layerCode": "L2",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 34,
       "testsLabel": "34 passed",
       "failureSolved": "Trusting HTTP 200 tool responses and unpinned templates lets drifted copy or unverified mutations report success.",
@@ -383,7 +444,10 @@
       "layerCode": "L2",
       "flagship": false,
       "stack": "TypeScript (zero runtime deps)",
-      "stackTags": ["TypeScript", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "TypeScript",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 78,
       "testsLabel": "78 passed",
       "failureSolved": "Slack agents hit silent Block Kit HTTP 400 payload rejections, trigger duplicate actions on mobile double-taps, and leak raw internal tokens.",
@@ -398,7 +462,11 @@
       "layerCode": "L2",
       "flagship": false,
       "stack": "Python stdlib + TypeScript",
-      "stackTags": ["Python", "TypeScript", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "TypeScript",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 47,
       "testsLabel": "47 passed (37 py + 10 TS)",
       "failureSolved": "Narrated data videos drift from report figures and desynchronize spoken TTS cues from visual slide transitions.",
@@ -413,7 +481,11 @@
       "layerCode": "L3",
       "flagship": true,
       "stack": "Python stdlib + SQLite",
-      "stackTags": ["Python", "Skills", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Skills",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 54,
       "testsLabel": "54 passed",
       "failureSolved": "Scheduled agents spam duplicate alerts, bloat prompts with multi-page runbooks, and rewrite live instructions from unreviewed runtime errors.",
@@ -429,7 +501,10 @@
       "layerCode": "L3",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 57,
       "testsLabel": "57 passed",
       "failureSolved": "Human edits to scoring criteria drift out of sync with executable rule code and break production slices without before-and-after diffs.",
@@ -444,7 +519,11 @@
       "layerCode": "L3",
       "flagship": true,
       "stack": "Django + React + PostgreSQL RLS",
-      "stackTags": ["Python", "TypeScript", "PostgreSQL"],
+      "stackTags": [
+        "Python",
+        "TypeScript",
+        "PostgreSQL"
+      ],
       "tests": 1308,
       "testsLabel": "1,308 passed (531 py + 777 vitest)",
       "failureSolved": "Unreviewed agent wiki writes hallucinate shared memory, superuser DB roles bypass tenant filters, and vector RAG serves uncited text without read receipts.",
@@ -460,7 +539,11 @@
       "layerCode": "L3",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "PostgreSQL", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "PostgreSQL",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 64,
       "testsLabel": "64 passed",
       "failureSolved": "Multi-tenant LangGraph agents leak Postgres search_path state across pooled connections and silently fall back onto shared checkpoint tables.",
@@ -475,7 +558,10 @@
       "layerCode": "L3",
       "flagship": false,
       "stack": "Python stdlib core",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 106,
       "testsLabel": "106 passed",
       "failureSolved": "Multi-tenant knowledge graphs suffer cross-tenant query leaks, edge re-accretion on repeated syncs, and split mutation-to-event commits.",
@@ -490,7 +576,10 @@
       "layerCode": "L3",
       "flagship": false,
       "stack": "TypeScript + Node",
-      "stackTags": ["TypeScript", "Skills"],
+      "stackTags": [
+        "TypeScript",
+        "Skills"
+      ],
       "tests": 2357,
       "testsLabel": "2,357 passed (985 proto + 1,372 surface)",
       "failureSolved": "Operator chat UIs trap outputs in static message bubbles with no live source bindings, no step rewind, and unverified skill injection.",
@@ -505,7 +594,12 @@
       "layerCode": "L4",
       "flagship": true,
       "stack": "TypeScript + Python stdlib",
-      "stackTags": ["Python", "TypeScript", "MCP", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "TypeScript",
+        "MCP",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 30,
       "testsLabel": "30 integration suites + 2,200 states",
       "failureSolved": "Autonomous coding agents hack loose evals, overfit visible dev splits, and mark unverified work done without locked verifiers.",
@@ -521,7 +615,10 @@
       "layerCode": "L4",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 74,
       "testsLabel": "74 passed",
       "failureSolved": "Uncalibrated single-order LLM rubrics reward verbose drafts that regurgitate research facts and ignore real reply outcomes.",
@@ -536,7 +633,10 @@
       "layerCode": "L4",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 171,
       "testsLabel": "171 passed",
       "failureSolved": "Agent benchmarks declare false wins from contaminated workspaces, tautological assert True tests, missing metrics read as zero, and sequential p-hacking.",
@@ -551,7 +651,9 @@
       "layerCode": "L4",
       "flagship": false,
       "stack": "Python + pytest",
-      "stackTags": ["Python"],
+      "stackTags": [
+        "Python"
+      ],
       "tests": 200,
       "testsLabel": "200 passed",
       "failureSolved": "Agent-written end-to-end tests assert constants, skip persistence readbacks, and fire unbounded mutations against live SaaS portals.",
@@ -566,7 +668,12 @@
       "layerCode": "L4",
       "flagship": false,
       "stack": "Python stdlib + JS + SKILL.md",
-      "stackTags": ["Python", "TypeScript", "Skills", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "TypeScript",
+        "Skills",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 45,
       "testsLabel": "45 passed",
       "failureSolved": "AI assistants pass offline unit tests while live users hit streaming dead air, redraw jitter, and broken multi-item browser workflows.",
@@ -581,7 +688,9 @@
       "layerCode": "L5",
       "flagship": true,
       "stack": "Python + Pydantic + Git",
-      "stackTags": ["Python"],
+      "stackTags": [
+        "Python"
+      ],
       "tests": 242,
       "testsLabel": "242 passed + 123 subtests",
       "failureSolved": "Static CODEOWNERS misses cross-module contracts, accepts rubber-stamp approvals after material edits, and merges stale CI results as main advances.",
@@ -597,7 +706,9 @@
       "layerCode": "L5",
       "flagship": false,
       "stack": "TypeScript (single dep typescript)",
-      "stackTags": ["TypeScript"],
+      "stackTags": [
+        "TypeScript"
+      ],
       "tests": 57,
       "testsLabel": "57 passed",
       "failureSolved": "AI frontend edits ship inert buttons, raw visual tokens, Tailwind arbitrary escapes, and silently modified design doctrine.",
@@ -612,7 +723,10 @@
       "layerCode": "L5",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 65,
       "testsLabel": "65 passed",
       "failureSolved": "Executive deliverables ship with drifted summary numbers between HTML decks and spreadsheets, broken citations, and unescaped Excel formulas.",
@@ -627,7 +741,9 @@
       "layerCode": "L5",
       "flagship": false,
       "stack": "Python + PyYAML",
-      "stackTags": ["Python"],
+      "stackTags": [
+        "Python"
+      ],
       "tests": 77,
       "testsLabel": "77 passed",
       "failureSolved": "Fast-moving coding agents erode module tier boundaries, introduce silent exception blocks, and leave architecture docs contradicting the code.",
@@ -642,7 +758,11 @@
       "layerCode": "L5",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "PostgreSQL", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "PostgreSQL",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 73,
       "testsLabel": "73 passed + 86 subtests",
       "failureSolved": "File-glob test caches serve stale hits on dynamic imports and data files, while shared eval files allow hidden PR tampering.",
@@ -657,7 +777,11 @@
       "layerCode": "L5",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "PostgreSQL", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "PostgreSQL",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 133,
       "testsLabel": "133 passed",
       "failureSolved": "Dropping BYPASSRLS in multi-tenant PostgreSQL triggers silent zero-row queries, bypassed DB routers, and unsafe DDL credentials.",
@@ -672,7 +796,10 @@
       "layerCode": "L5",
       "flagship": false,
       "stack": "Python + PyYAML",
-      "stackTags": ["Python", "Skills"],
+      "stackTags": [
+        "Python",
+        "Skills"
+      ],
       "tests": 38,
       "testsLabel": "38 passed",
       "failureSolved": "Agent rules drift across Cursor, Claude Code, Codex, and OpenCode while hardcoded model slugs lock workflows to one provider.",
@@ -687,7 +814,10 @@
       "layerCode": "L6",
       "flagship": false,
       "stack": "TypeScript + React + Python",
-      "stackTags": ["Python", "TypeScript"],
+      "stackTags": [
+        "Python",
+        "TypeScript"
+      ],
       "tests": 44,
       "testsLabel": "44 passed (29 vitest + 15 py)",
       "failureSolved": "Teams operating multi-agent Deep Agent fleets lack self-hosted approval queues, live SSE traces, and portable code eject.",
@@ -702,7 +832,12 @@
       "layerCode": "L6",
       "flagship": false,
       "stack": "TypeScript + Python stdlib",
-      "stackTags": ["Python", "TypeScript", "MCP", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "TypeScript",
+        "MCP",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 31,
       "testsLabel": "31 passed (14 TS + 17 py)",
       "failureSolved": "Delegating tasks to third-party models loses IDE subagent UX, worktree isolation, cost telemetry, and recovery on output truncation.",
@@ -717,7 +852,11 @@
       "layerCode": "L6",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "PostgreSQL", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "PostgreSQL",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 64,
       "testsLabel": "64 passed",
       "failureSolved": "Multi-rep outbound pipelines drift between the sender shown at approval and the sender used at dispatch, misclassifying Postgres lock contention.",
@@ -732,7 +871,10 @@
       "layerCode": "L6",
       "flagship": false,
       "stack": "TypeScript + PG 15-17 SQL",
-      "stackTags": ["TypeScript", "PostgreSQL"],
+      "stackTags": [
+        "TypeScript",
+        "PostgreSQL"
+      ],
       "tests": 57,
       "testsLabel": "57 passed",
       "failureSolved": "Out-of-order Stripe webhooks resurrect canceled subscriptions and concurrent debit calls allow negative tenant credit balances.",
@@ -747,7 +889,10 @@
       "layerCode": "L6",
       "flagship": false,
       "stack": "Python + Pydantic",
-      "stackTags": ["Python", "Skills"],
+      "stackTags": [
+        "Python",
+        "Skills"
+      ],
       "tests": 149,
       "testsLabel": "149 passed",
       "failureSolved": "Live agent turns bloat context with unrelated skills, dump silent artifacts without explanation, spin in tool loops, and escalate subagent privileges.",
@@ -762,7 +907,9 @@
       "layerCode": "L6",
       "flagship": false,
       "stack": "Python + SQLAlchemy + Pydantic",
-      "stackTags": ["Python"],
+      "stackTags": [
+        "Python"
+      ],
       "tests": 104,
       "testsLabel": "104 passed",
       "failureSolved": "Long-running batch agent pipelines lose state on worker restarts, permit split-brain lease writes, and skip canary promotion checks.",
@@ -777,7 +924,10 @@
       "layerCode": "L6",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 45,
       "testsLabel": "45 passed",
       "failureSolved": "Static multi-step workflows waste 32.2% of step budget on unresponsive runs while unconstrained bandits starve exploration.",
@@ -792,7 +942,10 @@
       "layerCode": "L6",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 35,
       "testsLabel": "35 passed",
       "failureSolved": "Scheduled agent fleets burn LLM spend on idle queues, overlap concurrent cron executions, and loop indefinitely on broken inputs.",
@@ -807,7 +960,10 @@
       "layerCode": "L6",
       "flagship": false,
       "stack": "Python stdlib",
-      "stackTags": ["Python", "Zero-Dep Stdlib"],
+      "stackTags": [
+        "Python",
+        "Zero-Dep Stdlib"
+      ],
       "tests": 69,
       "testsLabel": "69 passed",
       "failureSolved": "Naive multi-step queue schedulers overbook capacity by 2.4x (25.00 hrs naive versus 10.56 hrs survival reality) whenever items drop out mid-sequence.",
