@@ -76,8 +76,8 @@
       "failureSolved": "Conflicting research prompts burn crawl budgets, collapse HTTP outages into negative findings, and fabricate contacts or software stacks.",
       "guarantee": "OpenProspect is an open-source, provider-agnostic B2B prospect research and enrichment plugin with 5 swappable ports, 8 skills, 10 deterministic stdio MCP tools, and one-command install for Claude Code, Codex, Cursor, Antigravity, OpenCode, and Hermes.",
       "quickstart": "git clone https://github.com/MarkLernReBar/openprospect.git && cd openprospect && pip install -e \".[dev]\" && openprospect run-demo && openprospect install --host all --dry-run && pytest -q",
-      "ciHead": "478117e",
-      "ciRunId": 47883598151
+      "ciHead": "94137d3",
+      "ciRunId": 47909328413
     },
     {
       "name": "domain-footprint-probe",
